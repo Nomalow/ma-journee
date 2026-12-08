@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ma journée</title>
+<meta name="description" content="Checklist quotidienne : séances du programme semi-marathon, révisions et routine du soir.">
+<meta name="theme-color" content="#e2412b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Ma journée">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>try{var t=localStorage.getItem("mj_theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<div class="app">
+
+  <header class="top">
+    <div>
+      <p class="eyebrow" id="todayLabel"></p>
+      <h1 id="viewTitle">Ma journée</h1>
+    </div>
+    <button class="icon-btn" id="themeBtn" aria-label="Changer de thème">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2 6 6M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg>
+    </button>
+  </header>
+
+  <main>
+    <!-- AUJOURD'HUI -->
+    <section class="view" id="v-today" data-title="Ma journée">
+      <div class="week-nav">
+        <button class="arrow" id="prevWeek" aria-label="Semaine précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <div class="week" id="week"></div>
+        <button class="arrow" id="nextWeek" aria-label="Semaine suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+
+      <article class="bib" id="bib">
+        <div class="bib-top">
+          <span class="bib-chip" id="weekLab"></span>
+          <span class="bib-count" id="countdown"></span>
+        </div>
+        <div class="bib-main">
+          <div class="bib-txt">
+            <p class="bib-day" id="dayTitle"></p>
+            <p class="bib-sub" id="daySub"></p>
+          </div>
+          <div class="ring" aria-hidden="true">
+            <svg viewBox="0 0 44 44"><circle class="ring-bg" cx="22" cy="22" r="18"/><circle class="ring-fg" id="arc" cx="22" cy="22" r="18"/></svg>
+            <span id="pct">0/0</span>
+          </div>
+        </div>
+        <div class="phases" id="phases" aria-hidden="true"></div>
+        <p class="bib-phase" id="phaseLab"></p>
+        <span class="stamp" aria-hidden="true">Validé</span>
+        <button class="back-today" id="backToday" hidden>Revenir à aujourd'hui</button>
+      </article>
+
+      <p class="alert" id="alert" hidden></p>
+
+      <div id="list"></div>
+
+      <form class="add" id="addForm" autocomplete="off">
+        <input id="addInput" placeholder="Ajouter une tâche…" aria-label="Nouvelle tâche" maxlength="120">
+        <button aria-label="Ajouter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+      </form>
+      <p class="hint">Astuce : glisse à gauche ou à droite sur la liste pour changer de jour.</p>
+    </section>
+
+    <!-- PROGRAMME -->
+    <section class="view" id="v-plan" data-title="Programme" hidden>
+      <p class="lead">21 semaines, du 7 décembre au semi-marathon du 2 mai. Touche une séance pour ouvrir ce jour-là.</p>
+      <div id="plan"></div>
+    </section>
+
+    <!-- STATS -->
+    <section class="view" id="v-stats" data-title="Progrès" hidden>
+      <div class="tiles" id="tiles"></div>
+      <div class="panel">
+        <h2>Douleur cheville</h2>
+        <p class="panel-sub">Ton relevé après chaque course, de 0 à 10.</p>
+        <div id="painChart"></div>
+      </div>
+      <div class="panel">
+        <h2>Séances par semaine</h2>
+        <p class="panel-sub">Part des séances de sport cochées (hors repos).</p>
+        <div id="weekChart"></div>
+      </div>
+      <div class="panel">
+        <h2>Mes données</h2>
+        <p class="panel-sub">Tout est enregistré sur cet appareil. Exporte un fichier pour le garder ou le passer sur un autre téléphone.</p>
+        <div class="data-btns">
+          <button class="btn" id="exportBtn">Exporter</button>
+          <label class="btn btn-ghost">Importer<input type="file" id="importInput" accept="application/json,.json" hidden></label>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="tabbar" aria-label="Navigation">
+    <button data-tab="today" aria-current="page">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M9 15l2 2 4-4"/></svg>
+      <span>Aujourd'hui</span>
+    </button>
+    <button data-tab="plan">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>
+      <span>Programme</span>
+    </button>
+    <button data-tab="stats">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 16v-5M12 16V7M17 16v-8"/></svg>
+      <span>Progrès</span>
+    </button>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
