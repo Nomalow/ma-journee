@@ -1,6 +1,6 @@
 # Ma journée
 
-Checklist quotidienne installable sur téléphone (PWA) : les séances du programme semi-marathon de 21 semaines s'affichent automatiquement chaque jour, avec les révisions du soir et la routine soin.
+Checklist quotidienne installable sur téléphone (PWA) : les séances du programme semi-marathon de 21 semaines s'affichent automatiquement chaque jour, avec Duolingo anglais, les révisions du soir et la routine soin.
 
 **Ouvrir l'app :** https://nomalow.github.io/ma-journee/
 

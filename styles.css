@@ -156,16 +156,19 @@ h1, h2 { font-family: "Barlow Condensed", sans-serif; }
 .k-bike .ico { background: #fff1d6; color: #a86500; }
 .k-study .ico { background: #efe7fb; color: #6b3fc0; }
 .k-care .ico { background: #e1f3f1; color: #0f7f72; }
+.k-lang .ico { background: #e6f6da; color: #3f8f12; }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .k-gym .ico { background: #1d2740; color: #93aefc; }
   :root:not([data-theme="light"]) .k-bike .ico { background: #35270d; color: #f5b74a; }
   :root:not([data-theme="light"]) .k-study .ico { background: #2a2140; color: #c3a6f5; }
   :root:not([data-theme="light"]) .k-care .ico { background: #12302c; color: #6fd3c5; }
+  :root:not([data-theme="light"]) .k-lang .ico { background: #1c3312; color: #8fdc5c; }
 }
 :root[data-theme="dark"] .k-gym .ico { background: #1d2740; color: #93aefc; }
 :root[data-theme="dark"] .k-bike .ico { background: #35270d; color: #f5b74a; }
 :root[data-theme="dark"] .k-study .ico { background: #2a2140; color: #c3a6f5; }
 :root[data-theme="dark"] .k-care .ico { background: #12302c; color: #6fd3c5; }
+:root[data-theme="dark"] .k-lang .ico { background: #1c3312; color: #8fdc5c; }
 .tx { flex: 1; }
 .ti { display: block; font-weight: 700; font-size: 17px; line-height: 1.3; }
 .me { display: inline-block; margin-top: 4px; font: 700 16px/1.25 "Barlow Condensed", sans-serif; letter-spacing: .01em; color: var(--red); }

@@ -9,6 +9,7 @@
   const PH_START = [1, 5, 11, 17], PH_END = [4, 10, 16, 21];
   const phaseOf = w => PH_END.findIndex(e => w <= e);
   const BIKE = w => (w <= 4 || w >= 20) ? "30 min" : w <= 13 ? "45 min" : "1h";
+  const DUO_FROM = "2026-12-08"; // Duolingo ajouté ce jour-là : les jours d'avant ne sont pas concernés
   const AFTER = "Après : 5 min de marche + étirements.";
 
   /* ================= Dates ================= */
@@ -53,6 +54,7 @@
     prep: '<path d="M4 7h16v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
     study: '<path d="M4 19.5V5a2 2 0 0 1 2-2h14v15H6a2 2 0 0 0-2 2 2 2 0 0 0 2 2h14"/>',
     care: '<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',
+    lang: '<path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8.5 13 11 8l2.5 5M9.3 11.5h3.4"/>',
     own: '<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>'
   };
   const icon = k => '<svg viewBox="0 0 24 24" aria-hidden="true">' + (I[k] || I.own) + "</svg>";
@@ -84,8 +86,9 @@
   function tasks(d) {
     const T = [], s = sport(d);
     if (s) T.push(Object.assign({ g: "Sport" }, s));
-    T.push({ id: "rev", g: "Soir", kind: "study", t: "Révisions", m: "1h", d: "École ou avion : choisis la matière du jour." });
-    T.push({ id: "soins", g: "Soir", kind: "care", t: "Routine soin", d: "Tous les jours." });
+    if (key(d) >= DUO_FROM) T.push({ id: "duo", g: "Chaque jour", kind: "lang", t: "Duolingo anglais", m: "1 leçon minimum", d: "Garde ta série." });
+    T.push({ id: "rev", g: "Chaque jour", kind: "study", t: "Révisions", m: "1h", d: "École ou avion : choisis la matière du jour." });
+    T.push({ id: "soins", g: "Chaque jour", kind: "care", t: "Routine soin", d: "Tous les jours." });
     (peek(key(d)).extra || []).forEach(x => T.push({ id: "x" + x.id, g: "Mes ajouts", kind: "own", t: x.t, own: x.id }));
     return T;
   }
@@ -149,7 +152,7 @@
     } else al.hidden = true;
 
     const D = peek(k);
-    $("list").innerHTML = ["Sport", "Soir", "Mes ajouts"].map(g => {
+    $("list").innerHTML = ["Sport", "Chaque jour", "Mes ajouts"].map(g => {
       const L = T.filter(t => t.g === g);
       if (!L.length) return "";
       const gd = L.filter(t => dn[t.id]).length;
